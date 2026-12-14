@@ -31,9 +31,9 @@
 
 		<div class="space-y-4 text-base md:text-xl">
 			<p>
-				I'm a Senior Scientific Software Developer at Child Mind Institute, where I architect
-				scalable data pipelines for large-scale multi-domain analysis and manage the infrastructure
-				behind them, from HPC clusters to self-hosted CI/CD and deployments. I'm also an active
+				I architect scalable data pipelines for large-scale multi-domain analysis and manage the
+				infrastructure behind them, from HPC clusters and self-hosted CI/CD to multi-tenant local
+				LLM deployments, along with the observability stacks that monitor them. I'm also an active
 				supporter of open-source software, contributing to and maintaining tooling.
 			</p>
 			<p>
