@@ -1,17 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
 	let {
-		href,
-		class: className,
-		children
-	}: {
-		href: string;
-		class?: string;
-		children: Snippet;
-	} = $props();
+		children,
+		...rest
+	}: Omit<HTMLAnchorAttributes, 'target' | 'rel' | 'children'> & { children: Snippet } = $props();
 </script>
 
-<a {href} target="_blank" rel="noreferrer" class={className}>
+<a target="_blank" rel="noreferrer" {...rest}>
 	{@render children()}
 </a>
