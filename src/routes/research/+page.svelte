@@ -91,8 +91,9 @@
 									doi: <ExternalAnchor
 										href={`https://doi.org/${pub.doi}`}
 										class="hover:text-foreground underline transition-colors"
-										>{pub.doi}</ExternalAnchor
 									>
+										{pub.doi}
+									</ExternalAnchor>
 								</p>
 							</div>
 						</div>

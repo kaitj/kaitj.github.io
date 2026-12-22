@@ -7,6 +7,9 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	const projectLinkClass =
+		'text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors';
 </script>
 
 <SeoHead
@@ -22,8 +25,9 @@
 			A selection of projects I've contributed to. For a complete list, visit my <ExternalAnchor
 				href="https://github.com/kaitj"
 				class="text-foreground hover:text-primary font-medium underline underline-offset-4"
-				>GitHub</ExternalAnchor
-			>.
+			>
+				GitHub
+			</ExternalAnchor>.
 		</p>
 	</div>
 
@@ -52,19 +56,13 @@
 					<Card.Title class="line-clamp-1 text-lg">{project.name}</Card.Title>
 					<div class="flex h-5 flex-nowrap items-center gap-3">
 						{#if project.repo}
-							<ExternalAnchor
-								href={project.repo}
-								class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
-							>
+							<ExternalAnchor href={project.repo} class={projectLinkClass}>
 								<ExternalLink class="size-3.5" />
 								Repository
 							</ExternalAnchor>
 						{/if}
 						{#if project.website}
-							<ExternalAnchor
-								href={project.website}
-								class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
-							>
+							<ExternalAnchor href={project.website} class={projectLinkClass}>
 								<Globe class="size-3.5" />
 								Website
 							</ExternalAnchor>

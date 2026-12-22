@@ -40,10 +40,11 @@
 				I earned my PhD in Medical Biophysics, studying the brain, at the <ExternalAnchor
 					href="https://khanlab.ca"
 					class="hover:text-primary font-medium underline underline-offset-4"
-					>Khan Computational Imaging Lab</ExternalAnchor
-				> (University of Western Ontario), building processing pipelines and applying machine learning
-				to high-dimensional datasets, and hold a Bachelor of Engineering in Electrical & Biomedical Engineering
-				from McMaster University.
+				>
+					Khan Computational Imaging Lab
+				</ExternalAnchor> (University of Western Ontario), building processing pipelines and applying
+				machine learning to high-dimensional datasets, and hold a Bachelor of Engineering in Electrical
+				& Biomedical Engineering from McMaster University.
 			</p>
 		</div>
 	</div>

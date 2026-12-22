@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ExternalAnchor from '#lib/components/ExternalAnchor.svelte';
 	import { Mail } from '@lucide/svelte';
 
 	const linkClass =
@@ -22,18 +23,16 @@
 <hr class="border-border" />
 <footer class="flex justify-center py-3">
 	<nav class="flex items-center gap-4">
-		<a
+		<ExternalAnchor
 			href="mailto:jasonkai7@gmail.com"
-			target="_blank"
-			rel="noreferrer"
 			class={linkClass}
 			aria-label="Email"
 			title="Email"
 		>
 			<Mail class="size-5" />
-		</a>
+		</ExternalAnchor>
 		{#each brandLinks as { href, label, path }}
-			<a {href} target="_blank" rel="noreferrer" class={linkClass} aria-label={label} title={label}>
+			<ExternalAnchor {href} class={linkClass} aria-label={label} title={label}>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
@@ -43,7 +42,7 @@
 				>
 					<path d={path} />
 				</svg>
-			</a>
+			</ExternalAnchor>
 		{/each}
 	</nav>
 </footer>
