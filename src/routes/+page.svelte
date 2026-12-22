@@ -1,7 +1,6 @@
 <script lang="ts">
 	import ExternalAnchor from '#lib/components/ExternalAnchor.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
-	import headshot from '#lib/assets/images/headshot.jpg?enhanced';
 	import ogImage from '#lib/assets/images/headshot.jpg?url';
 </script>
 
@@ -16,7 +15,7 @@
 	<div class="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
 		<div class="my-auto flex shrink-0 flex-col items-center gap-3">
 			<enhanced:img
-				src={headshot}
+				src="#lib/assets/images/headshot.jpg?w=200"
 				alt="Headshot"
 				loading="lazy"
 				class="ring-border min-w-48 rounded-full ring-4 md:min-w-56"
