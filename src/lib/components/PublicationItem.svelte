@@ -2,9 +2,14 @@
 	import ExternalAnchor from '#lib/components/ExternalAnchor.svelte';
 
 	let {
-		publication
-	}: { publication: { title: string; authors: string[]; journal: string; doi: string } } = $props();
+		publication,
+		showDoi = false
+	}: {
+		publication: { title: string; authors: string[]; journal: string; doi: string };
+		showDoi?: boolean;
+	} = $props();
 
+	const url = $derived(`https://doi.org/${publication.doi}`);
 	const me = 'Kai J';
 
 	// Long author lists keep the first three, me, and the last author; `null` marks a gap
@@ -20,7 +25,7 @@
 <article class="border-border border-b py-4">
 	{#if publication.doi}
 		<ExternalAnchor
-			href={`https://doi.org/${publication.doi}`}
+			href={url}
 			class="block leading-snug font-semibold underline-offset-4 hover:underline"
 		>
 			{publication.title}
@@ -39,4 +44,11 @@
 			{/if}
 		{/each}. <em>{publication.journal}</em>.
 	</p>
+	{#if showDoi && publication.doi}
+		<p class="text-muted-foreground mt-1 text-sm break-words">
+			doi: <ExternalAnchor href={url} class="text-link">
+				{publication.doi}
+			</ExternalAnchor>
+		</p>
+	{/if}
 </article>

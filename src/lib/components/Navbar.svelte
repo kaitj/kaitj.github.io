@@ -9,23 +9,13 @@
 	const tabs = [
 		{ label: 'Home', href: '/' },
 		{ label: 'Projects', href: '/projects' },
-		{ label: 'Publications', href: '/research' }
+		{ label: 'Publications', href: '/publications' }
 	];
 
 	let menuOpen = $state(false);
-	let headerEl = $state<HTMLElement | undefined>(undefined);
 
 	onNavigate(() => {
 		menuOpen = false;
-	});
-
-	$effect(() => {
-		if (!headerEl) return;
-		const observer = new ResizeObserver(() => {
-			document.documentElement.style.setProperty('--navbar-height', `${headerEl!.offsetHeight}px`);
-		});
-		observer.observe(headerEl);
-		return () => observer.disconnect();
 	});
 
 	function linkClass(href: string, block = false) {
@@ -40,19 +30,15 @@
 	}
 </script>
 
-<header class="bg-background/90" bind:this={headerEl}>
+<header class="bg-background/90">
 	<div
-		class="border-border relative container mx-auto flex max-w-5xl items-center justify-center border-b px-4 py-[var(--navbar-py)] md:justify-between"
+		class="border-border relative container mx-auto flex max-w-5xl items-center justify-center border-b px-4 py-2 md:justify-between"
 	>
 		<!-- The home page already shows the name as its heading; the wrapper keeps the header height -->
-		<div class="flex h-[var(--navbar-logo-h)] items-center">
+		<div class="flex h-14 items-center">
 			{#if page.url.pathname !== '/'}
 				<a href="/" aria-label="Home">
-					<enhanced:img
-						src={logoSrc}
-						alt="Jason Kai"
-						class="h-[var(--navbar-logo-h)] w-auto invert dark:invert-0"
-					/>
+					<enhanced:img src={logoSrc} alt="Jason Kai" class="h-14 w-auto invert dark:invert-0" />
 				</a>
 			{/if}
 		</div>

@@ -122,12 +122,4 @@
 	html {
 		@apply font-sans;
 	}
-	/* Navbar.svelte's logo height and header padding read these same variables, so this
-	   default can't drift out of sync with them. It only covers the closed-menu height;
-	   Navbar's ResizeObserver overrides it at runtime, notably when the mobile menu opens. */
-	:root {
-		--navbar-logo-h: 3.5rem;
-		--navbar-py: 0.5rem;
-		--navbar-height: calc(var(--navbar-logo-h) + var(--navbar-py) * 2);
-	}
 }

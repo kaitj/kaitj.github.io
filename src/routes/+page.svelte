@@ -76,7 +76,7 @@
 	</section>
 
 	<section class="mt-20">
-		{@render sectionHeader('Recent publications', '/research', 'All publications')}
+		{@render sectionHeader('Recent publications', '/publications', 'All publications')}
 		{#each data.publications as publication (publication.pmid)}
 			<PublicationItem {publication} />
 		{/each}
