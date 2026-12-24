@@ -28,10 +28,8 @@
 		<Navbar />
 	</div>
 
-	<main class="flex flex-grow items-center justify-center">
-		<div class="w-full min-w-0">
-			{@render children()}
-		</div>
+	<main class="grow">
+		{@render children()}
 	</main>
 
 	<Footer />

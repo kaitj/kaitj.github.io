@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import logoSrc from '#lib/assets/images/logo.png?enhanced';
 	import { cn } from '#lib/utils.js';
 	import { Menu, X } from '@lucide/svelte';
@@ -8,7 +9,7 @@
 	const tabs = [
 		{ label: 'Home', href: '/' },
 		{ label: 'Projects', href: '/projects' },
-		{ label: 'Research', href: '/research' }
+		{ label: 'Publications', href: '/research' }
 	];
 
 	let menuOpen = $state(false);
@@ -39,11 +40,24 @@
 	}
 </script>
 
-<header class="shadow-2xl" bind:this={headerEl}>
+<header class="bg-background/90" bind:this={headerEl}>
 	<div
-		class="relative flex items-center justify-center px-4 py-[var(--navbar-py)] md:justify-between"
+		class="border-border relative container mx-auto flex max-w-5xl items-center justify-center border-b px-4 py-[var(--navbar-py)] md:justify-between"
 	>
-		<enhanced:img src={logoSrc} alt="Logo" id="logo" class="h-[var(--navbar-logo-h)] w-auto" />
+		<!-- The home page already shows the name as its heading; the wrapper keeps the header height -->
+		<div class="flex h-[var(--navbar-logo-h)] items-center">
+			{#if page.url.pathname !== '/'}
+				<a href="/" aria-label="Home">
+					<enhanced:img
+						src={logoSrc}
+						alt="Jason Kai"
+						class="h-[var(--navbar-logo-h)] w-auto invert dark:invert-0"
+					/>
+				</a>
+			{/if}
+		</div>
+
+		<ThemeToggle class="absolute left-4 md:hidden" />
 
 		<button
 			class={cn(
@@ -64,10 +78,11 @@
 			{/if}
 		</button>
 
-		<nav class="hidden gap-1 text-lg md:flex">
+		<nav class="hidden items-center gap-1 md:flex">
 			{#each tabs as { label, href }}
 				<a {href} class={linkClass(href)}>{label}</a>
 			{/each}
+			<ThemeToggle class="ml-2" />
 		</nav>
 	</div>
 
