@@ -2,7 +2,7 @@
 	import ExternalAnchor from '#lib/components/ExternalAnchor.svelte';
 	import type { ProjectWithImage } from '#lib/projects.js';
 
-	let { project }: { project: ProjectWithImage } = $props();
+	let { project, eager = false }: { project: ProjectWithImage; eager?: boolean } = $props();
 </script>
 
 <article
@@ -13,7 +13,7 @@
 			<img
 				src={project.image}
 				alt=""
-				loading="lazy"
+				loading={eager ? 'eager' : 'lazy'}
 				decoding="async"
 				class="h-full w-full object-contain mix-blend-multiply"
 			/>

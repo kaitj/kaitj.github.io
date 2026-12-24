@@ -9,6 +9,13 @@
 	let { data }: PageProps = $props();
 </script>
 
+{#snippet sectionHeader(title: string, href: string, label: string)}
+	<div class="mb-4 flex items-baseline justify-between gap-4">
+		<h2 class="font-serif text-2xl font-semibold sm:text-3xl">{title}</h2>
+		<a {href} class="text-link shrink-0">{label}</a>
+	</div>
+{/snippet}
+
 <SeoHead
 	title="Jason Kai — Senior Scientific Software Developer"
 	description="Personal site of Jason Kai, who builds scalable data pipelines, infrastructure, and open-source software."
@@ -21,6 +28,7 @@
 		<enhanced:img
 			src="#lib/assets/images/headshot.png?w=300"
 			alt="Headshot of Jason Kai"
+			fetchpriority="high"
 			class="size-48 shrink-0 rounded-2xl object-cover md:size-60"
 		/>
 
@@ -59,10 +67,7 @@
 	</section>
 
 	<section class="mt-20">
-		<div class="mb-5 flex items-baseline justify-between gap-4">
-			<h2 class="font-serif text-2xl font-semibold sm:text-3xl">Selected projects</h2>
-			<a href="/projects" class="text-link shrink-0">All projects</a>
-		</div>
+		{@render sectionHeader('Selected projects', '/projects', 'All projects')}
 		<div class="grid gap-3 sm:grid-cols-3 md:gap-5">
 			{#each data.projects as project (project.name)}
 				<ProjectCard {project} />
@@ -71,10 +76,7 @@
 	</section>
 
 	<section class="mt-20">
-		<div class="mb-2 flex items-baseline justify-between gap-4">
-			<h2 class="font-serif text-2xl font-semibold sm:text-3xl">Recent publications</h2>
-			<a href="/research" class="text-link shrink-0">All publications</a>
-		</div>
+		{@render sectionHeader('Recent publications', '/research', 'All publications')}
 		{#each data.publications as publication (publication.pmid)}
 			<PublicationItem {publication} />
 		{/each}

@@ -26,9 +26,10 @@
 
 	<!-- Keeps heading levels in order: h1, then this, then the h3 on each card -->
 	<h2 class="sr-only">All projects</h2>
-	<div class="grid gap-3 sm:grid-cols-3 md:gap-5">
-		{#each data.projects as project (project.name)}
-			<ProjectCard {project} />
+	<div class="grid gap-3 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+		{#each data.projects as project, i (project.name)}
+			<!-- The first row is visible on load -->
+			<ProjectCard {project} eager={i < 3} />
 		{/each}
 	</div>
 </div>

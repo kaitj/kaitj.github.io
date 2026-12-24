@@ -6,9 +6,11 @@
 
 	// The initial class is set in app.html, before first paint
 	function toggle() {
-		const dark = document.documentElement.classList.toggle('dark');
+		const root = document.documentElement;
+		const theme = root.classList.toggle('dark') ? 'dark' : 'light';
+		root.dataset.theme = theme;
 		try {
-			localStorage.setItem('theme', dark ? 'dark' : 'light');
+			localStorage.setItem('theme', theme);
 		} catch {
 			// storage can be blocked; the toggle still applies to this visit
 		}

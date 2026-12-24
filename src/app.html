@@ -9,9 +9,10 @@
 			(() => {
 				const system = matchMedia('(prefers-color-scheme: dark)');
 				const apply = () => {
-					let saved = null;
+					// data-theme holds a choice made this visit, in case storage is blocked
+					let saved = document.documentElement.dataset.theme;
 					try {
-						saved = localStorage.getItem('theme');
+						saved ||= localStorage.getItem('theme');
 					} catch {
 						// storage can be blocked
 					}
