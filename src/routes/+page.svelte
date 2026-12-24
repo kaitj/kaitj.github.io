@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ogImage from '#lib/assets/images/headshot.jpg?url';
+	import ogImage from '#lib/assets/images/headshot.png?url';
 	import ExternalAnchor from '#lib/components/ExternalAnchor.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
 	import PublicationItem from '#lib/components/PublicationItem.svelte';
@@ -19,7 +19,7 @@
 <div class="container mx-auto max-w-5xl px-4 pb-12">
 	<section class="flex flex-col items-center gap-8 pt-10 md:flex-row md:items-start md:gap-14">
 		<enhanced:img
-			src="#lib/assets/images/headshot.jpg?w=200"
+			src="#lib/assets/images/headshot.png?w=300"
 			alt="Headshot of Jason Kai"
 			class="size-48 shrink-0 rounded-2xl object-cover md:size-60"
 		/>
