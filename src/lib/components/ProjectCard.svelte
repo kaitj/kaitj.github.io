@@ -13,6 +13,8 @@
 			<img
 				src={project.image}
 				alt=""
+				width="320"
+				height="112"
 				loading={eager ? 'eager' : 'lazy'}
 				decoding="async"
 				class="h-full w-full object-contain mix-blend-multiply"

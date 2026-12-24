@@ -11,7 +11,9 @@ export default defineConfig({
 		enhancedImages(),
 		sveltekit({
 			preprocess: vitePreprocess(),
-			adapter: adapter()
+			adapter: adapter(),
+			// Inline the stylesheet so it does not block rendering
+			inlineStyleThreshold: 50_000
 		})
 	]
 });
