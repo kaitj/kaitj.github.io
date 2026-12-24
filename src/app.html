@@ -1,9 +1,28 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// Runs before first paint: a saved choice wins, otherwise follow the system setting
+			(() => {
+				const system = matchMedia('(prefers-color-scheme: dark)');
+				const apply = () => {
+					// data-theme holds a choice made this visit, in case storage is blocked
+					let saved = document.documentElement.dataset.theme;
+					try {
+						saved ||= localStorage.getItem('theme');
+					} catch {
+						// storage can be blocked
+					}
+					const dark = saved ? saved === 'dark' : system.matches;
+					document.documentElement.classList.toggle('dark', dark);
+				};
+				apply();
+				system.addEventListener('change', apply);
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

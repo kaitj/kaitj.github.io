@@ -1,8 +1,20 @@
 <script lang="ts">
+	import ogImage from '#lib/assets/images/headshot.png?url';
 	import ExternalAnchor from '#lib/components/ExternalAnchor.svelte';
+	import ProjectCard from '#lib/components/ProjectCard.svelte';
+	import PublicationItem from '#lib/components/PublicationItem.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
-	import ogImage from '#lib/assets/images/headshot.jpg?url';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
+
+{#snippet sectionHeader(title: string, href: string, label: string)}
+	<div class="mb-4 flex items-baseline justify-between gap-4">
+		<h2 class="font-serif text-2xl font-semibold sm:text-3xl">{title}</h2>
+		<a {href} class="text-link shrink-0">{label}</a>
+	</div>
+{/snippet}
 
 <SeoHead
 	title="Jason Kai — Senior Scientific Software Developer"
@@ -11,40 +23,62 @@
 	image={ogImage}
 />
 
-<div class="container mx-auto max-w-4xl px-4 py-8 md:py-16">
-	<div class="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
-		<div class="my-auto flex shrink-0 flex-col items-center gap-3">
-			<enhanced:img
-				src="#lib/assets/images/headshot.jpg?w=200"
-				alt="Headshot"
-				loading="lazy"
-				class="ring-border min-w-48 rounded-full ring-4 md:min-w-56"
-			/>
-			<div
-				class="bg-secondary mt-4 flex w-fit max-w-64 flex-col items-center rounded-lg px-3 py-2 text-center"
-			>
-				<span class="text-sm leading-snug font-medium"> Senior Scientific Software Developer </span>
-				<span class="text-muted-foreground text-xs leading-snug"> Child Mind Institute </span>
-			</div>
-		</div>
+<div class="container mx-auto max-w-5xl px-4 pb-12">
+	<section class="flex flex-col items-center gap-8 pt-10 md:flex-row md:items-start md:gap-14">
+		<enhanced:img
+			src="#lib/assets/images/headshot.png?w=300"
+			alt="Headshot of Jason Kai"
+			fetchpriority="high"
+			class="size-48 shrink-0 rounded-2xl object-cover md:size-60"
+		/>
 
-		<div class="space-y-4 text-base md:text-xl">
-			<p>
-				I architect scalable data pipelines for large-scale multi-domain analysis and manage the
-				infrastructure behind them, from HPC clusters and self-hosted CI/CD to multi-tenant local
-				LLM deployments, along with the observability stacks that monitor them. I'm also an active
-				supporter of open-source software, contributing to and maintaining tooling.
+		<div class="min-w-0 flex-1">
+			<h1 class="font-serif text-5xl font-semibold md:text-6xl">Jason Kai</h1>
+			<p class="text-muted-foreground mt-3 text-lg md:text-xl">
+				Senior Scientific Software Developer, Child Mind Institute
 			</p>
-			<p>
-				I earned my PhD in Medical Biophysics, studying the brain, at the <ExternalAnchor
-					href="https://khanlab.ca"
-					class="hover:text-primary font-medium underline underline-offset-4"
-				>
-					Khan Computational Imaging Lab
-				</ExternalAnchor> (University of Western Ontario), building processing pipelines and applying
-				machine learning to high-dimensional datasets, and hold a Bachelor of Engineering in Electrical
-				& Biomedical Engineering from McMaster University.
-			</p>
+
+			<div class="mt-6 space-y-4 text-lg">
+				<p>
+					I architect scalable data pipelines for large-scale multi-domain analysis and manage the
+					infrastructure behind them, from HPC clusters and self-hosted CI/CD to multi-tenant local
+					LLM deployments, along with the observability stacks that monitor them. I'm also an active
+					supporter of open-source software, contributing to and maintaining developer tools.
+				</p>
+				<p>
+					I earned my PhD in Medical Biophysics, studying the brain, at the <ExternalAnchor
+						href="https://khanlab.ca"
+						class="text-link"
+					>
+						Khan Computational Imaging Lab
+					</ExternalAnchor> (University of Western Ontario), building processing pipelines and applying
+					machine learning to high-dimensional datasets, and hold a Bachelor of Engineering in Electrical
+					& Biomedical Engineering from McMaster University.
+				</p>
+			</div>
+
+			<a
+				href="mailto:jasonkai7@gmail.com"
+				class="bg-primary text-primary-foreground mt-7 inline-flex min-h-11 items-center rounded-lg px-5 font-medium transition-opacity hover:opacity-85"
+			>
+				Get in touch
+			</a>
 		</div>
-	</div>
+	</section>
+
+	<section class="mt-20">
+		{@render sectionHeader('Selected projects', '/projects', 'All projects')}
+		<div class="grid gap-3 sm:grid-cols-3 md:gap-5">
+			{#each data.projects as project (project.name)}
+				<ProjectCard {project} />
+			{/each}
+		</div>
+	</section>
+
+	<section class="mt-20">
+		{@render sectionHeader('Recent publications', '/publications', 'All publications')}
+		{#each data.publications as publication (publication.pmid)}
+			<PublicationItem {publication} />
+		{/each}
+	</section>
 </div>

@@ -1,71 +1,62 @@
 @import 'tailwindcss';
 
-@import 'shadcn-svelte/tailwind.css';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/source-serif-4';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
+	color-scheme: light;
+	--card-border: #bcc3cf;
+	--card-shadow: 0 2px 8px rgb(15 23 42 / 10%);
 	--radius: 0.625rem;
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.129 0.042 264.695);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.129 0.042 264.695);
+	--background: #e2e5ea;
+	--foreground: #0f172a;
+	--card: #f9fafb;
 	--primary: oklch(0.208 0.042 265.755);
 	--primary-foreground: oklch(0.984 0.003 247.858);
-	--secondary: oklch(0.968 0.007 247.896);
-	--secondary-foreground: oklch(0.208 0.042 265.755);
-	--muted: oklch(0.968 0.007 247.896);
-	--muted-foreground: oklch(0.554 0.046 257.417);
-	--accent: oklch(0.968 0.007 247.896);
+	--muted-foreground: #4b586e;
+	--accent: #d3d8e0;
 	--accent-foreground: oklch(0.208 0.042 265.755);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.929 0.013 255.508);
+	--border: #c9ced8;
 	--ring: oklch(0.704 0.04 256.788);
 }
 
 .dark {
+	color-scheme: dark;
+	--card-border: var(--border);
+	--card-shadow: none;
 	--background: oklch(0.129 0.042 264.695);
 	--foreground: oklch(0.984 0.003 247.858);
 	--card: oklch(0.208 0.042 265.755);
-	--card-foreground: oklch(0.984 0.003 247.858);
 	--primary: oklch(0.929 0.013 255.508);
 	--primary-foreground: oklch(0.208 0.042 265.755);
-	--secondary: oklch(0.279 0.041 260.031);
-	--secondary-foreground: oklch(0.984 0.003 247.858);
-	--muted: oklch(0.279 0.041 260.031);
 	--muted-foreground: oklch(0.704 0.04 256.788);
 	--accent: oklch(0.279 0.041 260.031);
 	--accent-foreground: oklch(0.984 0.003 247.858);
-	--destructive: oklch(0.704 0.191 22.216);
 	--border: oklch(1 0 0 / 10%);
 	--ring: oklch(0.551 0.027 264.364);
 }
 
 @theme inline {
 	--font-sans: 'Inter Variable', sans-serif;
+	--font-serif: 'Source Serif 4 Variable', Georgia, serif;
+	--color-card-border: var(--card-border);
+	--shadow-card: var(--card-shadow);
 	--color-ring: var(--ring);
 	--color-border: var(--border);
-	--color-destructive: var(--destructive);
 	--color-accent-foreground: var(--accent-foreground);
 	--color-accent: var(--accent);
 	--color-muted-foreground: var(--muted-foreground);
-	--color-muted: var(--muted);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
 	--color-primary-foreground: var(--primary-foreground);
 	--color-primary: var(--primary);
-	--color-card-foreground: var(--card-foreground);
 	--color-card: var(--card);
 	--color-foreground: var(--foreground);
 	--color-background: var(--background);
-	--radius-sm: calc(var(--radius) * 0.6);
 	--radius-md: calc(var(--radius) * 0.8);
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) * 1.4);
 	--radius-2xl: calc(var(--radius) * 1.8);
-	--radius-3xl: calc(var(--radius) * 2.2);
-	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -117,6 +108,10 @@
 	}
 }
 
+@utility text-link {
+	@apply underline underline-offset-4 transition-opacity hover:opacity-75;
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
@@ -126,18 +121,5 @@
 	}
 	html {
 		@apply font-sans;
-	}
-	/* Navbar.svelte's logo height and header padding read these same variables, so this
-	   default can't drift out of sync with them. It only covers the closed-menu height;
-	   Navbar's ResizeObserver overrides it at runtime, notably when the mobile menu opens. */
-	:root {
-		--navbar-logo-h: 4rem;
-		--navbar-py: 0.5rem;
-		--navbar-height: calc(var(--navbar-logo-h) + var(--navbar-py) * 2);
-	}
-	@media (min-width: 768px) {
-		:root {
-			--navbar-logo-h: 5rem;
-		}
 	}
 }
