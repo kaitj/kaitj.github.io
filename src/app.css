@@ -127,6 +127,10 @@
 	}
 }
 
+@utility text-link {
+	@apply underline underline-offset-4 transition-opacity hover:opacity-75;
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;

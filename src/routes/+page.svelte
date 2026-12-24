@@ -7,8 +7,6 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-
-	const linkClass = 'underline underline-offset-4 transition-opacity hover:opacity-75';
 </script>
 
 <SeoHead
@@ -42,7 +40,7 @@
 				<p>
 					I earned my PhD in Medical Biophysics, studying the brain, at the <ExternalAnchor
 						href="https://khanlab.ca"
-						class={linkClass}
+						class="text-link"
 					>
 						Khan Computational Imaging Lab
 					</ExternalAnchor> (University of Western Ontario), building processing pipelines and applying
@@ -63,7 +61,7 @@
 	<section class="mt-20">
 		<div class="mb-5 flex items-baseline justify-between gap-4">
 			<h2 class="font-serif text-2xl font-semibold sm:text-3xl">Selected projects</h2>
-			<a href="/projects" class="{linkClass} shrink-0">All projects</a>
+			<a href="/projects" class="text-link shrink-0">All projects</a>
 		</div>
 		<div class="grid gap-3 sm:grid-cols-3 md:gap-5">
 			{#each data.projects as project (project.name)}
@@ -75,9 +73,9 @@
 	<section class="mt-20">
 		<div class="mb-2 flex items-baseline justify-between gap-4">
 			<h2 class="font-serif text-2xl font-semibold sm:text-3xl">Recent publications</h2>
-			<a href="/research" class="{linkClass} shrink-0">All publications</a>
+			<a href="/research" class="text-link shrink-0">All publications</a>
 		</div>
-		{#each data.publications as publication (publication.doi)}
+		{#each data.publications as publication (publication.pmid)}
 			<PublicationItem {publication} />
 		{/each}
 	</section>

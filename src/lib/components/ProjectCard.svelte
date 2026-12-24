@@ -3,8 +3,6 @@
 	import type { ProjectWithImage } from '#lib/projects.js';
 
 	let { project }: { project: ProjectWithImage } = $props();
-
-	const linkClass = 'underline underline-offset-4 transition-opacity hover:opacity-75';
 </script>
 
 <article
@@ -20,7 +18,10 @@
 				class="h-full w-full object-contain mix-blend-multiply"
 			/>
 		{:else}
-			<span class="font-serif text-2xl text-slate-900 md:text-3xl">{project.name}</span>
+			<!-- Visual stand-in for a logo; the heading below already names the project -->
+			<span aria-hidden="true" class="font-serif text-2xl text-slate-900 md:text-3xl">
+				{project.name}
+			</span>
 		{/if}
 	</div>
 
@@ -29,9 +30,9 @@
 		<p class="text-muted-foreground">{project.description}</p>
 		<p class="text-muted-foreground mt-auto pt-2 text-xs">{project.tools.join(', ')}</p>
 		<div class="flex gap-4 text-sm">
-			<ExternalAnchor href={project.repo} class={linkClass}>Code</ExternalAnchor>
+			<ExternalAnchor href={project.repo} class="text-link">Code</ExternalAnchor>
 			{#if project.website}
-				<ExternalAnchor href={project.website} class={linkClass}>Website</ExternalAnchor>
+				<ExternalAnchor href={project.website} class="text-link">Website</ExternalAnchor>
 			{/if}
 		</div>
 	</div>

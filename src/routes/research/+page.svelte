@@ -87,14 +87,16 @@
 								<p class="text-muted-foreground mt-1 text-base">
 									{pub.authors.join(', ')}. <em>{pub.journal}</em>.
 								</p>
-								<p class="text-muted-foreground mt-1 text-sm">
-									doi: <ExternalAnchor
-										href={`https://doi.org/${pub.doi}`}
-										class="hover:text-foreground underline transition-colors"
-									>
-										{pub.doi}
-									</ExternalAnchor>
-								</p>
+								{#if pub.doi}
+									<p class="text-muted-foreground mt-1 text-sm">
+										doi: <ExternalAnchor
+											href={`https://doi.org/${pub.doi}`}
+											class="hover:text-foreground underline transition-colors"
+										>
+											{pub.doi}
+										</ExternalAnchor>
+									</p>
+								{/if}
 							</div>
 						</div>
 					{/each}

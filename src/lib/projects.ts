@@ -16,12 +16,12 @@ const data: Project[] = raw;
 // Vite types `query: '?url'` + `eager: true` as Record<string, string> — no cast needed
 const images = Object.fromEntries(
 	Object.entries(
-		import.meta.glob('/src/lib/assets/images/projects/*.svg', {
+		import.meta.glob('/src/lib/assets/images/projects/*.{svg,webp}', {
 			eager: true,
 			query: '?url',
 			import: 'default'
 		})
-	).map(([path, url]) => [path.match(/([^/]+)\.svg$/)![1], url])
+	).map(([path, url]) => [path.match(/([^/]+)\.(svg|webp)$/)![1], url])
 );
 
 export const projects: ProjectWithImage[] = data.map((p) => ({

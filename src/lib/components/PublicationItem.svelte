@@ -18,12 +18,16 @@
 </script>
 
 <article class="border-border border-b py-4">
-	<ExternalAnchor
-		href={`https://doi.org/${publication.doi}`}
-		class="block leading-snug font-semibold underline-offset-4 hover:underline"
-	>
-		{publication.title}
-	</ExternalAnchor>
+	{#if publication.doi}
+		<ExternalAnchor
+			href={`https://doi.org/${publication.doi}`}
+			class="block leading-snug font-semibold underline-offset-4 hover:underline"
+		>
+			{publication.title}
+		</ExternalAnchor>
+	{:else}
+		<p class="leading-snug font-semibold">{publication.title}</p>
+	{/if}
 	<p class="text-muted-foreground mt-1.5 text-sm">
 		{#each authors as author, i}
 			{#if i > 0},
